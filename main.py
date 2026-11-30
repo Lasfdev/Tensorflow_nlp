@@ -36,3 +36,6 @@ model.compile(
 )
 
 model.fit(train_ds, epochs=3, validation_data=test_ds)
+
+# Salva a arquitetura, os pesos treinados e o vocabulário em um único arquivo
+model.save('modelo_sentimento.keras')
