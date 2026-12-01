@@ -20,7 +20,7 @@ encoder.adapt(train_ds.map(lambda text, label: text))
 
 # Montar o modelo na ordem correta
 model = tf.keras.Sequential([
-    encoder,   # Texto -> IDs
+    encoder,                                              # Texto -> IDs
     tf.keras.layers.Embedding(VOCAB_SIZE, 64),            # IDs -> Vetores com contexto
     tf.keras.layers.Conv1D(64,5, activation='relu'),      # Camada 1D (lê blocos de 5 palavras)
     tf.keras.layers.GlobalMaxPooling1D(),                 # Achata os dados para a camada dense
